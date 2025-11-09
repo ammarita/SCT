@@ -1,0 +1,79 @@
+spring:
+  application:
+    name: sales-conversion-tracker
+
+  datasource:
+    url: jdbc:h2:file:./data/conversions;AUTO_SERVER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.H2Dialect
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+server:
+  port: 8082
+
+juno:
+  api:
+    base-url: http://localhost:8081
+    polling-interval: 300000
+    connection-timeout: 5000
+    read-timeout: 30000
+
+landing-pages:
+  landing-pages:
+    - code: ABB
+      name: www.budget-products.com
+      tracking-ids:
+        - ABB001
+        - ABB002
+        - ABB003
+        - ABB004
+        - ABB005
+    - code: TBS
+      name: www.best-products.com
+      tracking-ids:
+        - TBS001
+        - TBS002
+        - TBS003
+        - TBS004
+        - TBS005
+    - code: EKW
+      name: www.premium-products.com
+      tracking-ids:
+        - EKW001
+        - EKW002
+        - EKW003
+        - EKW004
+        - EKW005
+
+logging:
+  level:
+    lv.adaptivemedia: INFO
+    org.springframework.web: INFO
+    org.hibernate: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+
+springdoc:
+  api-docs:
+    path: /api-docs
+    enabled: true
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+    operationsSorter: method
+    tagsSorter: alpha
+    disable-swagger-default-url: true
